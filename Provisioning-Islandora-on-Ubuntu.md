@@ -769,50 +769,95 @@ _modslist.sh helper script to handle the git repos to install modules_
 
 <code>#!/bin/bash</code>  
 <code>cd /var/www/drupal7/sites/all/modules</code>
-<code>git clone https://github.com/Islandora/islandora.git</code>  
-<code>git clone https://github.com/Islandora/islandora_scholar.git</code>  
-<code>git clone https://github.com/discoverygarden/google_analytics_reports.git</code>  
-<code>git clone https://github.com/discoverygarden/islandora_ga_reports.git</code>  
+
+<code>git clone https://github.com/Islandora/islandora.git</code> 
+ 
+<code>git clone https://github.com/Islandora/islandora_scholar.git</code> 
+ 
+<code>git clone https://github.com/discoverygarden/google_analytics_reports.git</code> 
+ 
+<code>git clone https://github.com/discoverygarden/islandora_ga_reports.git</code> 
+ 
 <code>git clone https://github.com/Islandora/islandora_solr_search.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_solr_views.git</code>  
+
 <code>git clone https://github.com/Islandora/islandora_solution_pack_collection.git </code> 
+
 <code>git clone https://github.com/Islandora/objective_forms.git  </code>
+
 <code>git clone https://github.com/Islandora/islandora_xml_forms.git</code>  
+
 <code>git clone https://github.com/Islandora/php_lib.git  </code>
+
 <code>git clone https://github.com/Islandora/islandora_importer.git </code> 
-<code>git clone https://github.com/Islandora/islandora_bookmark.git</code>  
+
+<code>git clone https://github.com/Islandora/islandora_bookmark.git</code> 
+ 
 <code>git clone https://github.com/Islandora/islandora_oai.git  </code>
-<code>git clone https://github.com/Islandora/islandora_solution_pack_audio.git</code>  
-<code>git clone https://github.com/Islandora/islandora_solution_pack_book.git</code>  
-<code>git clone https://github.com/Islandora/islandora_solution_pack_image.git </code> 
-<code>git clone https://github.com/Islandora/islandora_solution_pack_large_image.git </code> 
+
+<code>git clone https://github.com/Islandora/islandora_solution_pack_audio.git</code> 
+ 
+<code>git clone https://github.com/Islandora/islandora_solution_pack_book.git</code>
+  
+<code>git clone https://github.com/Islandora/islandora_solution_pack_image.git </code>
+ 
+<code>git clone https://github.com/Islandora/islandora_solution_pack_large_image.git </code>
+ 
 <code>git clone https://github.com/Islandora/islandora_solution_pack_pdf.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_solution_pack_video.git</code>  
+
 <code>git clone https://github.com/Islandora/islandora_paged_content.git </code> 
-<code>git clone https://github.com/Islandora/islandora_internet_archive_bookreader.git</code>  
+
+<code>git clone https://github.com/Islandora/islandora_internet_archive_bookreader.git</code> 
+ 
 <code>git clone https://github.com/Islandora/islandora_ocr.git</code>  
+
 <code>git clone https://github.com/Islandora/islandora_openseadragon.git</code>  
+
 <code>git clone https://github.com/Islandora/islandora_jwplayer.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_fits.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_simple_workflow.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_book_batch.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_batch.git  </code>
+
 <code>git clone https://github.com/Islandora/islandora_ip_embargo.git </code> 
-<code>git clone https://github.com/Islandora/islandora_solution_pack_compound.git</code>  
+
+<code>git clone https://github.com/Islandora/islandora_solution_pack_compound.git</code> 
+ 
 <code>git clone https://github.com/Islandora/islandora_solution_pack_newspaper.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_xacml_editor.git  </code>
+
 <code>git clone https://github.com/Islandora/islandora_marcxml.git  </code>
+
 <code>git clone https://github.com/discoverygarden/islandora_featured_collection.git</code>  
+
 <code>git clone https://github.com/Islandora/islandora_solr_metadata.git </code> 
+
 <code>git clone https://github.com/discoverygarden/solrmetadataconfigs.git </code> 
-<code>git clone https://github.com/discoverygarden/islandora_solution_pack_document.git</code>  
+
+<code>git clone https://github.com/discoverygarden/islandora_solution_pack_document.git</code> 
+ 
 <code>git clone https://github.com/discoverygarden/islandora_jodconverter.git  </code>
+
 <code>git clone https://github.com/discoverygarden/islandora_plupload.git  </code>
-<code>git clone https://github.com/discoverygarden/islandora_solution_pack_entities.git </code> 
+
+<code>git clone https://github.com/discoverygarden/islandora_solution_pack_entities.git </code>
+ 
 <code>git clone https://github.com/Islandora-Labs/islandora_binary_object.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_checksum.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_checksum_checker.git </code> 
+
 <code>git clone https://github.com/Islandora/islandora_premis.git  </code>
+
 <code>git clone https://github.com/Islandora/islandora_bagit.git</code>
 
 _Dependency if bagit is to be used_ 
