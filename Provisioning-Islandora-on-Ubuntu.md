@@ -123,9 +123,9 @@ cat ~/islandora-install.properties
 </code>
 
 Source environment _(Please note: this must be redone if you close your shell mid-install)_
-<code>chmod +x ~/islandora-install.properties
+<code>chmod +x ~/islandora-install.properties</code>
 
-. ~/islandora-install.properties</code>
+<code>. ~/islandora-install.properties</code>
 
 ### Operating System
 Ensure latest core os updates  
@@ -151,14 +151,11 @@ _accept license agreement and enter root password when asked_
 
 _Please note: ubuntu 14.04 installs ghostscript 9.10 which is currently failing our test sets and prevents tiffs from being generated from pdfs. Recommend installing from source to get correct version_
 
-<code>wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz  
-
+<code>
+wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz 
 tar xvzf ghostscript-9.05.tar.gz  
-
 cd ghostscript-9.05  
-
 ./configure  
-
 make && make install  
 </code>
 
