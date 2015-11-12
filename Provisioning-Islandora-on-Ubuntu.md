@@ -151,105 +151,100 @@ _accept license agreement and enter root password when asked_
 
 _Please note: ubuntu 14.04 installs ghostscript 9.10 which is currently failing our test sets and prevents tiffs from being generated from pdfs. Recommend installing from source to get correct version_
 
-<code>
-wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz 
-tar xvzf ghostscript-9.05.tar.gz  
-cd ghostscript-9.05  
-./configure  
-make && make install  
-</code>
+<code>wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz</code>
+
+<code>tar xvzf ghostscript-9.05.tar.gz</code>
+
+<code>cd ghostscript-9.05</code>
+  
+<code>./configure</code>
+ 
+<code>make && make install</code> 
+
 
 _should return result_  
 
-<code>
-gs --version  
-</code>
+<code>gs --version</code>
+
 <b>ffmpeg</b>  
 
-<code>mkdir ~/ffmpeg-source  
+<code>mkdir ~/ffmpeg-source</code> 
 
-cd ~/ffmpeg-source</code>
+<code>cd ~/ffmpeg-source</code>
 
 _yasm_  
 
-<code>wget http://www.tortall.net/projects/yasm/releases/yasm-1.2.0.tar.gz  
+<code>wget http://www.tortall.net/projects/yasm/releases/yasm-1.2.0.tar.gz</code>
 
-tar xzvf yasm-1.2.0.tar.gz && rm -rf yasm-1.2.0.tar.gz  
+<code>tar xzvf yasm-1.2.0.tar.gz && rm -rf yasm-1.2.0.tar.gz</code>  
 
-cd yasm-1.2.0  
+<code>cd yasm-1.2.0</code>  
 
-./configure  
+<code>./configure</code>  
 
-make  
+<code>make</code>
 
-checkinstall --pkgname=yasm --pkgversion="1.2.0" --backup=no --deldoc=yes --fstrans=no --default</code>
+<code>checkinstall --pkgname=yasm --pkgversion="1.2.0" --backup=no --deldoc=yes --fstrans=no --default</code>
 
 _x264_  
 
-<code>
-cd ~/ffmpeg-source  
+<code>cd ~/ffmpeg-source</code>
 
-git clone --depth 1 git://git.videolan.org/x264.git  
+<code>git clone --depth 1 git://git.videolan.org/x264.git</code> 
 
-cd x264  
+<code>cd x264</code>  
 
-./configure --enable-static --enable-shared  
+<code>./configure --enable-static --enable-shared</code>  
 
-make  
+<code>make</code>  
 
-checkinstall --pkgname=x264 --pkgversion="3:$(./version.sh | awk -F'[" ]' '/POINT/{print $4"+git"$5}')" --backup=no --deldoc=yes  --fstrans=no --default  
+<code>checkinstall --pkgname=x264 --pkgversion="3:$(./version.sh | awk -F'[" ]' '/POINT/{print $4"+git"$5}')" --backup=no --deldoc=yes  --fstrans=no --default</code>  
 
-ldconfig  
+<code>ldconfig</code>  
 
-cd ~/ffmpeg-source
-</code>
+<code>cd ~/ffmpeg-source</code>
 
 _aac_  
 
-<code>
-git clone --depth 1 git://github.com/mstorsjo/fdk-aac.git  
+<code>git clone --depth 1 git://github.com/mstorsjo/fdk-aac.git</code>  
 
-cd fdk-aac  
+<code>cd fdk-aac</code>  
 
-autoreconf -fiv  
+<code>autoreconf -fiv</code>  
 
-./configure --disable-shared  
+<code>./configure --disable-shared</code>  
 
-make  
+<code>make</code>  
 
-checkinstall --pkgname=fdk-aac --pkgversion="$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
-</code>
+<code>checkinstall --pkgname=fdk-aac --pkgversion="$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default</code>
 
 _libvpx_ 
  
-<code>
-cd ~/ffmpeg-source  
+<code>cd ~/ffmpeg-source</code>  
 
-git clone https://chromium.googlesource.com/webm/libvpx.git  
+<code>git clone https://chromium.googlesource.com/webm/libvpx.git</code>  
 
-cd libvpx  
+<code>cd libvpx</code>  
 
-./configure --disable-examples --disable-unit-tests  
+<code>./configure --disable-examples --disable-unit-tests</code>  
 
-make  
+<code>make</code>  
 
-checkinstall --pkgname=libvpx --pkgversion="1:$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
-</code>
+<code>checkinstall --pkgname=libvpx --pkgversion="1:$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default</code>
 
 _opus_  
 
-<code>
-cd ~/ffmpeg-source  
+<code>cd ~/ffmpeg-source</code>  
 
-git clone --depth 1 git://git.xiph.org/opus.git  
+<code>git clone --depth 1 git://git.xiph.org/opus.git</code>  
 
-cd opus  
+<code>cd opus</code>  
 
-./autogen.sh  
+<code>./autogen.sh</code>  
 
-./configure --disable-shared  
+<code>./configure --disable-shared</code>  
 
-make  
+<code>make</code>  
 
 checkinstall --pkgname=libopus --pkgversion="$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
 </code>
