@@ -767,8 +767,8 @@ _Git clone the following modules:_
 
 _modslist.sh helper script to handle the git repos to install modules_  
 
-<code>#!/bin/bash  
-cd /var/www/drupal7/sites/all/modules
+<code>#!/bin/bash</code>  
+<code>cd /var/www/drupal7/sites/all/modules
 git clone https://github.com/Islandora/islandora.git  
 git clone https://github.com/Islandora/islandora_scholar.git  
 git clone https://github.com/discoverygarden/google_analytics_reports.git  
