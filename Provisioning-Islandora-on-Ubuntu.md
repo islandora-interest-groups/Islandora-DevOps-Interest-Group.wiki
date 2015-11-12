@@ -121,24 +121,20 @@ cat ~/islandora-install.properties
     MONIT_CONF_DIR="/etc/monit/conf.d"
     MONIT_CONFIG_FILE="/etc/monit/monitrc"
 </code>
-Source environment _(Please note: this must be redone if you close your shell mid-install)_
-<code>
-chmod +x ~/islandora-install.properties
 
-. ~/islandora-install.properties
-</code>
+Source environment _(Please note: this must be redone if you close your shell mid-install)_
+<code>chmod +x ~/islandora-install.properties
+
+. ~/islandora-install.properties</code>
+
 ### Operating System
 Ensure latest core os updates  
 
-<code>
-apt-get update && apt-get upgrade
-</code>
+<code>apt-get update && apt-get upgrade</code>
 
 Add repo to easily obtain oracle java installer.  
 
-<code>
-apt-get -y install python-software-properties && add-apt-repository -y ppa:webupd8team/java && apt-get -y update
-</code>
+<code>apt-get -y install python-software-properties && add-apt-repository -y ppa:webupd8team/java && apt-get -y update</code>
 
 Add optional multiverse repos in /etc/apt/sources.list  
 
@@ -155,9 +151,7 @@ _accept license agreement and enter root password when asked_
 
 _Please note: ubuntu 14.04 installs ghostscript 9.10 which is currently failing our test sets and prevents tiffs from being generated from pdfs. Recommend installing from source to get correct version_
 
-<code>
-
-wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz  
+<code>wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz  
 
 tar xvzf ghostscript-9.05.tar.gz  
 
@@ -174,16 +168,14 @@ _should return result_
 gs --version  
 </code>
 <b>ffmpeg</b>  
-<code>
-mkdir ~/ffmpeg-source  
 
-cd ~/ffmpeg-source  
-</code>
+<code>mkdir ~/ffmpeg-source  
+
+cd ~/ffmpeg-source</code>
 
 _yasm_  
 
-<code>
-wget http://www.tortall.net/projects/yasm/releases/yasm-1.2.0.tar.gz  
+<code>wget http://www.tortall.net/projects/yasm/releases/yasm-1.2.0.tar.gz  
 
 tar xzvf yasm-1.2.0.tar.gz && rm -rf yasm-1.2.0.tar.gz  
 
@@ -193,8 +185,7 @@ cd yasm-1.2.0
 
 make  
 
-checkinstall --pkgname=yasm --pkgversion="1.2.0" --backup=no --deldoc=yes --fstrans=no --default  
-</code>
+checkinstall --pkgname=yasm --pkgversion="1.2.0" --backup=no --deldoc=yes --fstrans=no --default</code>
 
 _x264_  
 
