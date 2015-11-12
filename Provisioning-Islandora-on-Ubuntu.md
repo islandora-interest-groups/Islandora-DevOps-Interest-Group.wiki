@@ -61,7 +61,7 @@ Install Dependencies and Pre-setup
 
 ### Environment
 _created a islandora-install.properties file that should be removed or secured later_
-
+<code>
 cat ~/islandora-install.properties
 
     #!/bin/bash
@@ -120,22 +120,22 @@ cat ~/islandora-install.properties
     CRON_SPOOL_DIR="/var/spool/cron/crontabs"
     MONIT_CONF_DIR="/etc/monit/conf.d"
     MONIT_CONFIG_FILE="/etc/monit/monitrc"
-
+</code>
 Source environment _(Please note: this must be redone if you close your shell mid-install)_
-
+<code>
 chmod +x ~/islandora-install.properties
 
 . ~/islandora-install.properties
-
+</code>
 ### Operating System
 Ensure latest core os updates  
-
+<code>
 apt-get update && apt-get upgrade
-
+</code>
 Add repo to easily obtain oracle java installer.  
-
+<code>
 apt-get -y install python-software-properties && add-apt-repository -y ppa:webupd8team/java && apt-get -y update
-
+</code>
 Add optional multiverse repos in /etc/apt/sources.list  
 
 Uncomment each line in this file that ends in multiverse.
@@ -150,7 +150,7 @@ _accept license agreement and enter root password when asked_
 <b>ghostscript</b>  
 
 _Please note: ubuntu 14.04 installs ghostscript 9.10 which is currently failing our test sets and prevents tiffs from being generated from pdfs. Recommend installing from source to get correct version_
-
+<code>
 wget http://downloads.ghostscript.com/public/ghostscript-9.05.tar.gz  
 
 tar xvzf ghostscript-9.05.tar.gz  
@@ -160,19 +160,19 @@ cd ghostscript-9.05
 ./configure  
 
 make && make install  
-
+</code>
 _should return result_  
-
+<code>
 gs --version  
-
+</code>
 <b>ffmpeg</b>  
-
+<code>
 mkdir ~/ffmpeg-source  
 
 cd ~/ffmpeg-source  
-
+</code>
 _yasm_  
-
+<code>
 wget http://www.tortall.net/projects/yasm/releases/yasm-1.2.0.tar.gz  
 
 tar xzvf yasm-1.2.0.tar.gz && rm -rf yasm-1.2.0.tar.gz  
@@ -184,9 +184,9 @@ cd yasm-1.2.0
 make  
 
 checkinstall --pkgname=yasm --pkgversion="1.2.0" --backup=no --deldoc=yes --fstrans=no --default  
-
+</code>
 _x264_  
-
+<code>
 cd ~/ffmpeg-source  
 
 git clone --depth 1 git://git.videolan.org/x264.git  
@@ -202,9 +202,9 @@ checkinstall --pkgname=x264 --pkgversion="3:$(./version.sh | awk -F'[" ]' '/POIN
 ldconfig  
 
 cd ~/ffmpeg-source
-
+</code>
 _aac_  
-
+<code>
 git clone --depth 1 git://github.com/mstorsjo/fdk-aac.git  
 
 cd fdk-aac  
@@ -216,9 +216,9 @@ autoreconf -fiv
 make  
 
 checkinstall --pkgname=fdk-aac --pkgversion="$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
-
+</code>
 _libvpx_  
-
+<code>
 cd ~/ffmpeg-source  
 
 git clone https://chromium.googlesource.com/webm/libvpx.git  
@@ -230,9 +230,9 @@ cd libvpx
 make  
 
 checkinstall --pkgname=libvpx --pkgversion="1:$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
-
+</code>
 _opus_  
-
+<code>
 cd ~/ffmpeg-source  
 
 git clone --depth 1 git://git.xiph.org/opus.git  
@@ -246,9 +246,9 @@ cd opus
 make  
 
 checkinstall --pkgname=libopus --pkgversion="$(date +%Y%m%d%H%M)-git" --backup=no --deldoc=yes --fstrans=no --default  
-
+</code>
 _ffmpeg_  
-
+<code>
 cd ~/ffmpeg-source  
 
 wget http://www.ffmpeg.org/releases/ffmpeg-1.1.1.tar.gz  
@@ -256,14 +256,14 @@ wget http://www.ffmpeg.org/releases/ffmpeg-1.1.1.tar.gz
 tar xf ffmpeg-1.1.1.tar.gz && rm -rf ffmpeg-1.1.1.tar.gz  
 
 cd ffmpeg-1.1.1  
-
+</code>
 _had to do this to remove strange characters that cause build errors_  
-
+<code>
 sed -i 's/×/x/' doc/filters.texi  
 
 sed -i 's/×/x/' doc/ffmpeg.texi  
 
-<code>./configure --enable-gpl --enable-libass --enable-libfaac --enable-libfdk-aac --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-librtmp --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-nonfree --enable-version3 --enable-libopus</code>  
+./configure --enable-gpl --enable-libass --enable-libfaac --enable-libfdk-aac --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-librtmp --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-nonfree --enable-version3 --enable-libopus  
 
 make
 
@@ -272,15 +272,15 @@ checkinstall --pkgname=ffmpeg --pkgversion="7:$(date +%Y%m%d%H%M)-git" --backup=
 make install  
 
 hash -r  
-
+</code>
 _The following should tell apt to not upgrade ffmpeg - we need version 1.1.1_  
-
+<code>
 apt-mark hold ffmpeg  
-
+</code>
 _Cleanup ffmpeg source code_  
-
+<code>
 ffmpeg -version && cd ~ && rm -rf ~/ffmpeg-source  
-
+</code>
 ### Software Dependencies install by Binaries
 <b>ffmpeg2theora</b>  
 
@@ -288,9 +288,9 @@ ffmpeg -version && cd ~ && rm -rf ~/ffmpeg-source
 
 <b>java</b>  
 _Now that java is installed, we can set JAVA_HOME and also add it to ~/islandora-install.properties_  
-
+<code>
 echo $( dirname $( dirname $( readlink -e /usr/bin/java ) ) )  
-
+</code>
 _Should match the oracle java not openjdk_  
 
 Update ~/islandora-install.properties to match proper java version  
@@ -300,24 +300,25 @@ _For example_
 <code>JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre</code>  
 
 _And source again if necessary_  
-
+<code>
 . ~/islandora-install.properties  
-
+</code>
 _Note you need to ensure that your update-alternatives point to the right java and javac_  
-
+<code>
 update-alternatives --config java  
 
 update-alternatives --config javac  
-
+</code>
 <b>Fits</b>  
-
+<code>
 cd /opt  
 
 wget http://fits.googlecode.com/files/fits-0.6.2.zip  
 
 unzip -o fits-0.6.2.zip && rm -rf fits-0.6.2.zip && ln -s fits-0.6.2 fits && chmod a+x /opt/fits/fits.sh
-adore-djatoka  
-
+</code>
+<b>adore-djatoka</b>  
+<code>
 cd /opt  
 
 wget http://sourceforge.net/projects/djatoka/files/djatoka/1.1/adore-djatoka-1.1.tar.gz/download -O adore-djatoka-1.1.tar.gz  
@@ -325,9 +326,9 @@ wget http://sourceforge.net/projects/djatoka/files/djatoka/1.1/adore-djatoka-1.1
 tar xf adore-djatoka-1.1.tar.gz && rm -rf adore-djatoka-1.1.tar.gz  
 
 ln -s adore-djatoka-1.1 adore-djatoka  
-
+</code>
 _Make kakadu available on the command line_  
-
+<code>
 ln -s /opt/adore-djatoka/bin/Linux-x86-64/kdu_expand /usr/bin/kdu_expand  
 
 ln -s /opt/adore-djatoka/bin/Linux-x86-64/kdu_compress /usr/bin/kdu_compress  
@@ -335,21 +336,21 @@ ln -s /opt/adore-djatoka/bin/Linux-x86-64/kdu_compress /usr/bin/kdu_compress
 echo "/opt/adore-djatoka/lib/Linux-x86-64" > /etc/ld.so.conf.d/kakadu.conf  
 
 ldconfig  
-
+</code>
 <b>Drush</b>  
 
 _Specify drush commit due to issues with newer drush versions and automated tests used by QA_
-
+<code>
 cd /opt  
 
 git clone https://github.com/drush-ops/drush.git && cd drush && git checkout b9e6c8c00da0fbf1227869cdf915b0c6cea466cc  
 
 ln -s /opt/drush/drush /usr/bin/drush  
-
+</code>
 ### Configurations  
 
 <b>OpenOffice</b>  
-
+<code>
 chown $APACHE_USER:$APACHE_USER `echo $( getent passwd "$APACHE_USER" | cut -d: -f6 )`  
 
 cd /etc/init.d && wget --no-check-certificate https://raw.github.com/discoverygarden/openoffice-init-script/master/openoffice && chmod a+x openoffice  
@@ -359,15 +360,15 @@ usermod --shell /bin/sh $APACHE_USER
 sed -i "s|www-data|$APACHE_USER|g" /etc/init.d/openoffice  
 
 service openoffice start  
-
+</code>
 _If Service doesn't start that is because apache has no shell_  
-
+<code>
 $SCHEDULE_OPENOFFICE_SERVICE_COMMAND
-
+</code>
 <b>Monit</b>
 _Keep openoffice running as a service with Monit as it has been known to crash._  
 
-<code>echo -e "check process openoffice\n        matching \"/usr/lib/libreoffice/program/soffice.bin\"\n        start program = \"/etc/init.d/openoffice start\"\n        stop program = \"/etc/init.d/openoffice stop\"\n        if failed host 127.0.0.1 port 8100 then restart\n        if 5 restarts within 5 cycles then timeout" ></code>  
+<code>echo -e "check process openoffice\n        matching \"/usr/lib/libreoffice/program/soffice.bin\"\n        start program = \"/etc/init.d/openoffice start\"\n        stop program = \"/etc/init.d/openoffice stop\"\n        if failed host 127.0.0.1 port 8100 then restart\n        if 5 restarts within 5 cycles then timeout" > 
 
 $MONIT_CONF_DIR/openoffice.conf  
 
@@ -384,13 +385,13 @@ sed -i 's|    allow @monit |#    allow @monit |g' $MONIT_CONFIG_FILE
 sed -i 's|    allow @users readonly |#    allow @users readonly |g' $MONIT_CONFIG_FILE  
 
 service monit restart  
-
+</code>
 <b>Apache and PHP</b>  
 
 _Setup apache vhost_  
-
+<code>
 vi /etc/apache2/sites-available/000-default.conf
-
+</code>
 <code><VirtualHost *:80>
         ServerAdmin webmaster@localhost
 
@@ -435,7 +436,7 @@ vi /etc/apache2/sites-available/000-default.conf
                ProxyPassReverse /adore-djatoka http://localhost:8080/adore-djatoka
 
 </VirtualHost></code>
-
+<code>
 a2enmod rewrite  
 
 a2enmod proxy  
@@ -453,45 +454,45 @@ sed -i "s|post_max_size = 8M|post_max_size = 2048M|g" /etc/php5/apache2/php.ini
 sed -i "s|upload_max_filesize = 2M|upload_max_filesize = 2048M|g" /etc/php5/apache2/php.ini  
 
 echo "apc.shm_size = 64M" >> $APC_CONFIG_FILE  
-
+</code>
 <b>Setup MySQL Databases and Server</b>  
 
 _Run mysql_secure_installation to ensure security_  
-
+<code>
 MYSQL=`which mysql`  
 
 $MYSQL -uroot -p$DB_ROOT_PASSWORD -e "$SQL"  
-
+</code>
 _Add a mysql backup script_  
 
 <code>if [ ! -d /root/bin ]; then
   mkdir -p /root/bin
   fi  
-  echo -e '#!/bin/bash\n#\n# Dumps all MySQL databases and removes backups older than 1 week\n# With optional scp to another host\n\nBackupFolder=/dbbackups\nMySQLUser=root\nMySQLPass=PASSWORD\n# These next few are just used for scp, which is optional if DO_SCP != yes\nDO_SCP=no\nREMOVE_LOCAL_COPY=no\nFOLDER=dbBACK/mysql-newdb\nBACKUP_USER=backupuser\nBACKUP_HOST=backuppass\n\nDATE=$(date +%Y%m%d)\nOLDDATE=$(date +%Y%m%d -d ' 7 days ago')\n\nif [ ! -d "$BackupFolder" ]; then\n        mkdir -p "$BackupFolder"\n        if [ $? -gt 0 ]; then\n                echo "ERROR: Could not create $BackupFolder"\n                exit 1\n        fi\nfi\n\nfor dbname in $(mysql --user="$MySQLUser" --password="$MySQLPass" -Bse "show databases"); do\n  rm -f "$BackupFolder/$dbname-$OLDDATE.bz2"\n  DumpName="$BackupFolder/$dbname-$DATE.bz2"\n  mysqldump --user="$MySQLUser" --password="$MySQLPass" --opt "$dbname" | bzip2 -9 >"$DumpName"\n  if [ $? -gt 0 ]; then\n        echo "Backup of $dbname failed! (mysqldump)"\n  else\n        if [ "$DO_SCP" == 'yes' ]; then\n            scp -B -o StrictHostKeyChecking=no "$DumpName" "$BACKUP_USER"@"$BACKUP_HOST":"$FOLDER/"\n            if [ $? -gt 0 ]; then\n                echo "Backup of $dbname failed! (scp)"\n            fi\n            if [ "$REMOVE_LOCAL_COPY" == 'yes' ]; then\n                rm -f "$DumpName"\n            fi\n        fi\n  fi\ndone\n' > /root/bin/mysqlBackup.sh && chmod a+x</code>  
+  echo -e '#!/bin/bash\n#\n# Dumps all MySQL databases and removes backups older than 1 week\n# With optional scp to another host\n\nBackupFolder=/dbbackups\nMySQLUser=root\nMySQLPass=PASSWORD\n# These next few are just used for scp, which is optional if DO_SCP != yes\nDO_SCP=no\nREMOVE_LOCAL_COPY=no\nFOLDER=dbBACK/mysql-newdb\nBACKUP_USER=backupuser\nBACKUP_HOST=backuppass\n\nDATE=$(date +%Y%m%d)\nOLDDATE=$(date +%Y%m%d -d ' 7 days ago')\n\nif [ ! -d "$BackupFolder" ]; then\n        mkdir -p "$BackupFolder"\n        if [ $? -gt 0 ]; then\n                echo "ERROR: Could not create $BackupFolder"\n                exit 1\n        fi\nfi\n\nfor dbname in $(mysql --user="$MySQLUser" --password="$MySQLPass" -Bse "show databases"); do\n  rm -f "$BackupFolder/$dbname-$OLDDATE.bz2"\n  DumpName="$BackupFolder/$dbname-$DATE.bz2"\n  mysqldump --user="$MySQLUser" --password="$MySQLPass" --opt "$dbname" | bzip2 -9 >"$DumpName"\n  if [ $? -gt 0 ]; then\n        echo "Backup of $dbname failed! (mysqldump)"\n  else\n        if [ "$DO_SCP" == 'yes' ]; then\n            scp -B -o StrictHostKeyChecking=no "$DumpName" "$BACKUP_USER"@"$BACKUP_HOST":"$FOLDER/"\n            if [ $? -gt 0 ]; then\n                echo "Backup of $dbname failed! (scp)"\n            fi\n            if [ "$REMOVE_LOCAL_COPY" == 'yes' ]; then\n                rm -f "$DumpName"\n            fi\n        fi\n  fi\ndone\n' > /root/bin/mysqlBackup.sh && chmod a+x
 
 /root/bin/mysqlBackup.sh  
 
 sed -i "s|PASSWORD|$DB_ROOT_PASSWORD|g" /root/bin/mysqlBackup.sh  
-
+</code>  
 _Update crontab to schedule mysql backup_  
-
+<code>  
 crontab -e  
-
+</code>  
 _Add_  
-<code>15 1 * * * /root/bin/mysqlBackup.sh</code>  
+<code>15 1 * * * /root/bin/mysqlBackup.sh 
 
 mkdir -p /dbbackups  
-
+</code> 
 _Dumps will be stored in /dbbackups_  
 
 ### Install Fedora Commons
 <b>Fedora Commons Base Install</b>  
 
 _Create install properties file_  
-
+<code> 
 cd ~  
 
-<code>echo -e 'keystore.file=included\nri.enabled=true\nmessaging.enabled=true\napia.auth.required=false\ndatabase.jdbcDriverClass=com.mysql.jdbc.Driver\ntomcat.ssl.port=8443\nssl.available=true\ndatabase.jdbcURL=jdbc\:mysql\://localhost/fedora3?useUnicode\=true&amp;characterEncoding\=UTF-8&amp;autoReconnect\=true\nmessaging.uri=vm\:(broker\:(tcp\://localhost\:61616))\ndatabase.password=islandora\ndatabase.mysql.driver=included\ndatabase.username=fedoraAdmin\nfesl.authz.enabled=false\ntomcat.shutdown.port=8055\ndeploy.local.services=true\nxacml.enabled=true\ndatabase.mysql.jdbcDriverClass=com.mysql.jdbc.Driver\ntomcat.http.port=8080\nfedora.serverHost=localhost\ndatabase=mysql\ndatabase.driver=included\nfedora.serverContext=fedora\nllstore.type=akubra-fs\ntomcat.home=/usr/local/fedora/tomcat\nfesl.authn.enabled=true\ndatabase.mysql.jdbcURL=jdbc\:mysql\://localhost/fedora3?useUnicode\=true&amp;characterEncoding\=UTF-8&amp;autoReconnect\=true\nfedora.home=/usr/local/fedora\ninstall.type=custom\nservlet.engine=included\napim.ssl.required=false\nfedora.admin.pass=islandora\napia.ssl.required=false' > ~/install.properties</code>  
+<code>echo -e 'keystore.file=included\nri.enabled=true\nmessaging.enabled=true\napia.auth.required=false\ndatabase.jdbcDriverClass=com.mysql.jdbc.Driver\ntomcat.ssl.port=8443\nssl.available=true\ndatabase.jdbcURL=jdbc\:mysql\://localhost/fedora3?useUnicode\=true&amp;characterEncoding\=UTF-8&amp;autoReconnect\=true\nmessaging.uri=vm\:(broker\:(tcp\://localhost\:61616))\ndatabase.password=islandora\ndatabase.mysql.driver=included\ndatabase.username=fedoraAdmin\nfesl.authz.enabled=false\ntomcat.shutdown.port=8055\ndeploy.local.services=true\nxacml.enabled=true\ndatabase.mysql.jdbcDriverClass=com.mysql.jdbc.Driver\ntomcat.http.port=8080\nfedora.serverHost=localhost\ndatabase=mysql\ndatabase.driver=included\nfedora.serverContext=fedora\nllstore.type=akubra-fs\ntomcat.home=/usr/local/fedora/tomcat\nfesl.authn.enabled=true\ndatabase.mysql.jdbcURL=jdbc\:mysql\://localhost/fedora3?useUnicode\=true&amp;characterEncoding\=UTF-8&amp;autoReconnect\=true\nfedora.home=/usr/local/fedora\ninstall.type=custom\nservlet.engine=included\napim.ssl.required=false\nfedora.admin.pass=islandora\napia.ssl.required=false' > ~/install.properties
 
 sed -i "s|localhost/fedora3?|localhost/$FEDORA_DB_NAME?|g" ~/install.properties  
 
@@ -513,9 +514,9 @@ java -jar fcrepo-installer-$FEDORA_VERSION.jar install.properties
 rm -rf fcrepo-installer-$FEDORA_VERSION.jar install.properties  
 
 sed -i "s|changeme|islandora|g" $FEDORA_HOME/server/config/fedora.fcfg  
-
+</code> 
 _Tweak some fedora settings_  
-
+<code> 
 sed -i 's|<param name="bufferSafeCapacity" value="40000">|<param name="bufferSafeCapacity" value="80000">|g' $FEDORA_HOME/server/config/fedora.fcfg  
 
 sed -i 's|<param name="bufferFlushBatchSize" value="20000">|<param name="bufferFlushBatchSize" value="40000">|g' $FEDORA_HOME/server/config/fedora.fcfg  
@@ -523,10 +524,10 @@ sed -i 's|<param name="bufferFlushBatchSize" value="20000">|<param name="bufferF
 sed -i 's|<param name="autoFlushBufferSize" value="20000">|<param name="autoFlushBufferSize" value="40000">|g' $FEDORA_HOME/server/config/fedora.fcfg  
 
 sed -i "s|security.fesl.authN.jaas.apia.enabled=false|security.fesl.authN.jaas.apia.enabled=true|g" $FEDORA_HOME/server/config/spring/web/web.properties  
-
+</code> 
 _Adds Fedora User and adds fedora environment variables to /etc/profile.d/fedora.sh_  
-
->FEDORA_USER_TEST=`getent passwd $FEDORA_USER`
+<code> 
+FEDORA_USER_TEST=`getent passwd $FEDORA_USER`
 if [ "$FEDORA_USER_TEST" = "" ]; then  
   useradd -m -d $FEDORA_HOME -s /bin/false $FEDORA_USER  
   `# Make environment variables match with what we set above`  
@@ -539,7 +540,7 @@ if [ "$FEDORA_USER_TEST" = "" ]; then
 else  
 echo -e "fedora user already exists\n"  
 fi
-
+</code> 
 _Note: make sure you check /etc/profile.d/fedora.sh to ensure everything has been generated properly. If it didn’t you may have closed your shell you may need to resource islandora-install.properties_  
 
 _For example:_  
@@ -548,12 +549,12 @@ _For example:_
 export CATALINA_HOME=/usr/local/fedora/tomcat
 export CATALINA_PID="$CATALINA_HOME/catalina.pid"
 export JAVA_OPTS="-Xms3993m -Xmx3993m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat"
-export JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre</code>
+export JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre
 
 chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-
+</code>
 _Create tomcat init.d startup script_  
-
+<code>
 cd /etc/init.d  
 
 wget --no-check-certificate https://raw.github.com/discoverygarden/Fedora-Init-Script/master/tomcat  
@@ -565,9 +566,9 @@ chmod a+x tomcat
 $SCHEDULE_TOMCAT_SERVICE_COMMAND  
 
 unzip -o $CATALINA_HOME/webapps/fedora.war -d $CATALINA_HOME/webapps/fedora  
-
+</code>
 _Fix for fedora 3.7.1 -> note tagged file for 3.7.1 doesn’t seem to work_  
-
+<code>
 mkdir -p $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources  
 
 cd $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources  
@@ -575,23 +576,23 @@ cd $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resou
 wget --no-check-certificate https://raw.githubusercontent.com/fcrepo3/fcrepo/6a4681c1229682d865f51ace194f20156ff48301/fcrepo-server/src/main/resources/dbspec/server/org/fcrepo/server/storage/resources/DefaultDOManager.dbspec  
 
 chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-
+</code>
 _Start and stop tomcat so fedora creates some dirs_  
-
+<code>
 service tomcat deploy  
-
+</code>
 ### XACML Settings
 
 _Adjust xacml policies..._  
-
+<code>
 rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-purge-*  
 
 rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-inactive-or-deleted-objects-or-datastreams-if-not-administrator.xml  
 
 rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-policy-management-if-not-administrator.xml  
-
+</code>
 _Note this file should either be removed or tweaked if you wish to access fedoraAdmin. Keep in mind firewall rules would need to be updated as well._
-
+<code>
 rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-apim-if-not-localhost.xml  
 
 cd ~  
@@ -599,11 +600,11 @@ cd ~
 git clone https://github.com/Islandora/islandora-xacml-policies && cd islandora-xacml-policies  
 
 mkdir $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && cp *.xml $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && rm -rf ~/islandora-xacml-policies  
-
+</code>
 ### GSearch and Solr
 
 _Grab fedoragsearch and solr - do basic config_  
-
+<code>
 cd ~  
 
 wget $FEDORA_GSEARCH_URL  
@@ -625,19 +626,19 @@ mkdir $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/data
 chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
 
 cd $CATALINA_HOME/webapps/fedoragsearch/FgsConfig  
-
+</code>
 _Ant generateIndexingXslt_  
 
 <code>ant -f fgsconfig-basic.xml -Dlocal.FEDORA_HOME=$FEDORA_HOME -DgsearchUser=$FEDORA_ADMIN_USER -DgsearchPass=$FEDORA_ADMIN_PASS -DfinalConfigPath=$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes -DlogFilePath=$FEDORA_HOME/server/logs -DfedoraUser=$FEDORA_ADMIN_USER -DfedoraPass=$FEDORA_ADMIN_PASS -DobjectStoreBase=$FEDORA_HOME/data/objectStore -DindexDir=$FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/data/index -DindexingDocXslt=foxmlToSolr -propertyfile fgsconfig-basic-for-islandora.properties</code>
-
+<code>
 mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml.bak  
 
 mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml.bak  
 
 mv $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt.bak  
-
+</code>
 _Solr Configuration_  
-
+<code>
 cd ~  
 
 git clone git://github.com/discoverygarden/basic-solr-config.git  
@@ -663,11 +664,11 @@ rm -rf ~/$SOLR_NAME*
 cd $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/lib  
 
 wget https://github.com/discoverygarden/dgi_gsearch_extensions/releases/download/v0.1.1/gsearch_extensions-0.1.1-jar-with-dependencies.jar -O gsearch_extensions-0.1.1-jar-with-dependencies.jar  
-
+</code>
 ### GSearch Multithreading
 
 _OPTIONAL: Only need to use if you want multithreading and you have multiple cores. This allows multithreaded gsearch updates for better performance. Recommend adding one Fgsupdater per core._
-
+<code>
 sed -i '0,/    <param name="type" value="topic">/s//    <param name="type" value="queue">/' $FEDORA_HOME/server/config/fedora.fcfg  
 
 sed -i 's|topic.fedoraAPIM|queue.fedoraAPIM|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdaters/updater.properties  
@@ -677,16 +678,16 @@ cp -r $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/update
 sed -i 's|fedoragsearch0|fedoragsearch1|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdater1/updater.properties  
 
 sed -i "s|FgsUpdaters|$GSEARCH_UPDATER_NAMES|g" $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/fedoragsearch.properties  
-
+</code>
 ### Adore-Djatoka
 
 <b>Install djatoka war</b>  
-
+<code>
 cp /opt/adore-djatoka/dist/adore-djatoka.war $CATALINA_HOME/webapps && unzip -o /opt/adore-djatoka/dist/adore-djatoka.war -d $CATALINA_HOME/webapps/adore-djatoka  
-
+</code>
 <b>Setup Logging</b>
 _Please note logging still needs some TLC log4j and logrotate clash with some files_  
-
+<code>
 cd ~  
 
 git clone https://github.com/discoverygarden/islandora_log_config.git  
@@ -702,16 +703,16 @@ cp logging.properties /usr/local/fedora/tomcat/conf/logging.properties
 cp log4j.properties /usr/local/fedora/tomcat/webapps/adore-djatoka/WEB-INF/classes/log4j.properties  
 
 chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-
+</code>
 ### Drupal Filter
 
 <b>Setup Drupal filter</b>  
-
+<code>
 cd $CATALINA_HOME/webapps/fedora/WEB-INF/lib  
 
 wget --no-check-certificate $DRUPAL_FILTER_URL  
 
-<code>echo -e 'fedora-auth\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true; \n\tca.upei.roblib.fedora.servletfilter.DrupalAuthModule required\n\tdebug=true; \n};\n\nfedora-auth-xmlusersfile\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind"\n\tbind.filter="uid={0},ou=people,dc=muradora,dc=org"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-bind"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-compare\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-compare"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};' > $FEDORA_HOME/server/config/jaas.conf</code>  
+echo -e 'fedora-auth\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true; \n\tca.upei.roblib.fedora.servletfilter.DrupalAuthModule required\n\tdebug=true; \n};\n\nfedora-auth-xmlusersfile\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind"\n\tbind.filter="uid={0},ou=people,dc=muradora,dc=org"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-bind"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-compare\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-compare"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};' > $FEDORA_HOME/server/config/jaas.conf  
 
 cd $FEDORA_HOME/server/config  
 
@@ -724,19 +725,19 @@ sed -i "s|DRUPAL_DB_NAME|$DRUPAL_DB_NAME|g" $FEDORA_HOME/server/config/filter-dr
 sed -i "s|DRUPAL_DB_USER|$DRUPAL_DB_USER|g" $FEDORA_HOME/server/config/filter-drupal.xml  
 
 sed -i "s|DRUPAL_DB_PASS|$DRUPAL_DB_PASS|g" $FEDORA_HOME/server/config/filter-drupal.xml  
-
+</code>
 <b>Start fedora fully configured</b>  
-
+<code>
 chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
 
 service tomcat start  
-
+</code>
 ### Install Drupal  
 
 <b>CLUI Config</b>  
 
 _Please note some libraries, modules, contrib are optional but are included to support additional theming. e.g. features, strongarm, node_export_  
-
+<code>
 cd $OS_DEFAULT_DOCUMENTROOT  
 
 drush dl drupal  
@@ -752,7 +753,7 @@ mkdir sites/all/{modules,themes,libraries}
 cp sites/default/default.settings.php sites/default/settings.php
 
 cd sites/all/modules  
-
+</code>
 ### Islandora Modules  
 
 _Git clone the following modules:_  
@@ -809,10 +810,11 @@ git clone https://github.com/Islandora/islandora_premis.git
 git clone https://github.com/Islandora/islandora_bagit.git</code>
 
 _Dependency if bagit is to be used_  
+<code>
 /usr/bin/pear install Archive_Tar  
-
+</code>
 ### Libraries  
-
+<code>
 cd /var/www/drupal7/sites/all/libraries/  
 
 git clone -b $TUQUE_BRANCH git://github.com/Islandora/tuque.git  
@@ -820,31 +822,35 @@ git clone -b $TUQUE_BRANCH git://github.com/Islandora/tuque.git
 git clone  https://github.com/Islandora/internet_archive_bookreader.git bookreader  
 
 wget https://github.com/openseadragon/openseadragon/releases/download/v1.1.1/openseadragon-bin-1.1.1.tar.gz -O openseadragon-bin-1.1.1.tar.gz && tar xf openseadragon-bin-1.1.1.tar.gz && rm -rf openseadragon-bin-1.1.1.tar.gz && mv openseadragon-bin-1.1.1 openseadragon  
-
+</code>
+<code>
 wget http://www.longtailvideo.com/download/jwplayer-3359.zip && unzip -o jwplayer-3359.zip && rm -rf jwplayer-3359.zip
+</code>
 NOTE: link no longer available. You can sign up to obtain this but unsure of licensing requirements needs to be discussed
-
+<code>
 wget https://github.com/moxiecode/plupload/archive/v1.5.8.zip -O v1.5.8.zip && unzip -o v1.5.8.zip && rm -rf v1.5.8.zip && mv plupload-1.5.8 plupload  
 
 wget http://sourceforge.net/projects/jodconverter/files/JODConverter/2.2.2/jodconverter-2.2.2.zip/download -O jodconverter-2.2.2.zip && unzip -o jodconverter-2.2.2.zip && rm -rf jodconverter-2.2.2.zip  
 
 mkdir jquery.cycle && cd jquery.cycle && wget http://malsup.github.com/jquery.cycle.all.js  
 
-<code>drush dl imagemagick libraries views ctools oauth chart google_analytics views_slideshow views_responsive_grid strongarm features designkit conditional_styles socialmedia widgets features_extra uuid node_export block_class ldap entity colorbox rules xmlsitemap css_injector</code>  
+drush dl imagemagick libraries views ctools oauth chart google_analytics views_slideshow views_responsive_grid strongarm features designkit conditional_styles socialmedia widgets features_extra uuid node_export block_class ldap entity colorbox rules xmlsitemap css_injector
+</code>  
 
 ### Drupal site install  
-
+<code>
 chown -R $APACHE_USER:$APACHE_USER /var/www/drupal7  
 
 drush -y site-install standard --account-name=$DRUPAL_ADMIN_USER --account-pass=$DRUPAL_ADMIN_PASS --db-url=mysql://$DRUPAL_DB_USER:$DRUPAL_DB_PASS@localhost/$DRUPAL_DB_NAME  
-
+</code>
 <b>Secure settings.php</b>  
+<code>
 chmod 444 /var/www/drupal7/sites/default/settings.php  
-
+</code>
 ### Drush Enables and Configuration  
 
 <code>drush en block color comment contextual dashboard dblog field field_sql_storage field_ui file filter help image list menu node number options overlay path rdf shortcut system taxonomy text toolbar user bartik seven imagemagick libraries views update ctools oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics views_responsive_grid strongarm features designkit conditional_styles fe_block uuid node_export node_export_features widgets socialmedia block_class colorbox rules entity_token css_injector</code>
-
+<code>
 drush -y colorbox-plugin  
 
 drush -y dis overlay  
@@ -853,7 +859,7 @@ drush vset islandora_base_url "$ISLANDORA_BASE"
 
 drush vset islandora_solr_url "$SOLR_BASE"  
 
-<code>drush -y --user=1 en islandora islandora_audio islandora_basic_collection islandora_basic_image islandora_fits islandora_importer islandora_openseadragon islandora_simple_workflow islandora_video islandora_jwplayer islandora_pdf  islandora_paged_content islandora_ocr islandora_internet_archive_bookreader islandora_large_image islandora_book islandora_batch islandora_book_batch xml_form_api xml_form_elements xml_schema_api objective_forms php_lib islandora_solr islandora_solr_config islandora_solr_views islandora_ga_reports islandora_scholar islandora_oai google_analytics_reports islandora_importer xml_form_builder xml_forms islandora_bibliography islandora_scholar_embargo islandora_google_scholar islandora_marcxml islandora_xacml_editor islandora_xacml_api zip_importer pmid_importer ris_importer islandora_bookmark doi_importer endnotexml_importer citation_exporter bartik seven imagemagick libraries views views_ui ctools csl citeproc oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics islandora_compound_object islandora_ip_embargo islandora_newspaper views_slideshow views_slideshow_cycle islandora_featured_collection islandora_solr_metadata islandora_document islandora_jodconverter islandora_entities islandora_entities_csv_import islandora_binary_object</code>
+drush -y --user=1 en islandora islandora_audio islandora_basic_collection islandora_basic_image islandora_fits islandora_importer islandora_openseadragon islandora_simple_workflow islandora_video islandora_jwplayer islandora_pdf  islandora_paged_content islandora_ocr islandora_internet_archive_bookreader islandora_large_image islandora_book islandora_batch islandora_book_batch xml_form_api xml_form_elements xml_schema_api objective_forms php_lib islandora_solr islandora_solr_config islandora_solr_views islandora_ga_reports islandora_scholar islandora_oai google_analytics_reports islandora_importer xml_form_builder xml_forms islandora_bibliography islandora_scholar_embargo islandora_google_scholar islandora_marcxml islandora_xacml_editor islandora_xacml_api zip_importer pmid_importer ris_importer islandora_bookmark doi_importer endnotexml_importer citation_exporter bartik seven imagemagick libraries views views_ui ctools csl citeproc oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics islandora_compound_object islandora_ip_embargo islandora_newspaper views_slideshow views_slideshow_cycle islandora_featured_collection islandora_solr_metadata islandora_document islandora_jodconverter islandora_entities islandora_entities_csv_import islandora_binary_object
 
 drush php-eval "variable_set('islandora_large_image_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'),'default' => 'islandora_openseadragon'));"  
 
@@ -906,9 +912,9 @@ drush vset image_toolkit "imagemagick"
 drush vset error_level $ERROR_LEVEL  
 
 drush php-eval "variable_set('oai2_date_field', 'fgs_lastModifiedDate_dt')"  
-
+</code>
 _<b>NOTE This should be a publicly resolvable URL or viewers will not work for people who cannot resolve the name. You also should ensure that the /etc/hosts file is pointing the name at localhost</b>_  
-
+<code>
 drush vset islandora_paged_content_djatoka_url "http://hostname/adore-djatoka/"  
 
 drush vset user_register 0  
@@ -920,7 +926,7 @@ drush -y cc all
 service $APACHE_SERVICE restart  
 
 drush cc all  
-
+</code>
 ### Follow-up Notes
 
 _More tesseract languages can be found here:_ [https://code.google.com/p/tesseract-ocr/downloads/list](https://code.google.com/p/tesseract-ocr/downloads/list)
