@@ -531,236 +531,212 @@ _Tweak some fedora settings_
 
 _Adds Fedora User and adds fedora environment variables to /etc/profile.d/fedora.sh_  
 
-<code>FEDORA_USER_TEST=`getent passwd $FEDORA_USER`
-if [ "$FEDORA_USER_TEST" = "" ]; then  
-  useradd -m -d $FEDORA_HOME -s /bin/false $FEDORA_USER  
-  `# Make environment variables match with what we set above`  
-  echo -e 'export FEDORA_HOME=/usr/local/fedora\nexport CATALINA_HOME=/usr/local/fedora/tomcat\nexport CATALINA_PID="$CATALINA_HOME/catalina.pid"\nexport JAVA_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat"\nexport JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre\nexport FEDORA_USER=fedora' > /etc/profile.d/fedora.sh
-  sed -i "s|JAVA_OPTS=\"-Xms1024m -Xmx1024m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat\"|JAVA_OPTS=\"$JAVA_OPTS\"|g" /etc/profile.d/fedora.sh
-  sed -i "s|FEDORA_HOME=\"/usr/local/fedora\"|FEDORA_HOME=\"$FEDORA_HOME\"|g" /etc/profile.d/fedora.sh
-  sed -i "s|CATALINA_HOME=\"/usr/local/fedora/tomcat\"|CATALINA_HOME=\"$CATALINA_HOME\"|g" /etc/profile.d/fedora.sh
-  sed -i "s|FEDORA_USER=fedora|FEDORA_USER=$FEDORA_USER|g" /etc/profile.d/fedora.sh
-  sed -i "s|JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre|JAVA_HOME=$JAVA_HOME|g" /etc/profile.d/fedora.sh  
-else  
-echo -e "fedora user already exists\n"  
-fi</code>
+</code>FEDORA_USER_TEST=`getent passwd $FEDORA_USER`</code>
+
+<code>if [ "$FEDORA_USER_TEST" = "" ]; then</code>  
+  <code>useradd -m -d $FEDORA_HOME -s /bin/false $FEDORA_USER  
+  <code>`# Make environment variables match with what we set above`</code>  
+  <code>echo -e 'export FEDORA_HOME=/usr/local/fedora\nexport CATALINA_HOME=/usr/local/fedora/tomcat\nexport CATALINA_PID="$CATALINA_HOME/catalina.pid"\nexport JAVA_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat"\nexport JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre\nexport FEDORA_USER=fedora' > /etc/profile.d/fedora.sh</code>
+  <code>sed -i "s|JAVA_OPTS=\"-Xms1024m -Xmx1024m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat\"|JAVA_OPTS=\"$JAVA_OPTS\"|g" /etc/profile.d/fedora.sh</code>
+   <code>sed -i "s|FEDORA_HOME=\"/usr/local/fedora\"|FEDORA_HOME=\"$FEDORA_HOME\"|g" /etc/profile.d/fedora.sh</code>
+   <code>sed -i "s|CATALINA_HOME=\"/usr/local/fedora/tomcat\"|CATALINA_HOME=\"$CATALINA_HOME\"|g"</code> /etc/profile.d/fedora.sh</code>
+   <code>sed -i "s|FEDORA_USER=fedora|FEDORA_USER=$FEDORA_USER|g" /etc/profile.d/fedora.sh</code>
+   <code>sed -i "s|JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre|JAVA_HOME=$JAVA_HOME|g"</code> /etc/profile.d/fedora.sh</code>  
+ <code>else</code>  
+ <code>echo -e "fedora user already exists\n"</code> 
+ <code>fi</code>
  
 _Note: make sure you check /etc/profile.d/fedora.sh to ensure everything has been generated properly. If it didn’t you may have closed your shell you may need to resource islandora-install.properties_  
 
 _For example:_  
 
-<code>export FEDORA_HOME=/usr/local/fedora
-export CATALINA_HOME=/usr/local/fedora/tomcat
-export CATALINA_PID="$CATALINA_HOME/catalina.pid"
-export JAVA_OPTS="-Xms3993m -Xmx3993m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat"
-export JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre
+<code>export FEDORA_HOME=/usr/local/fedora</code>
+<code>export CATALINA_HOME=/usr/local/fedora/tomcat</code>
+<code>export CATALINA_PID="$CATALINA_HOME/catalina.pid"</code>
+<code>export JAVA_OPTS="-Xms3993m -Xmx3993m -XX:MaxPermSize=512m -XX:+CMSClassUnloadingEnabled -Djavax.net.ssl.trustStore=/usr/local/fedora/server/truststore -Djavax.net.ssl.trustStorePassword=tomcat"</code>
+<code>export JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre</code>
 
-chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-</code>
+<code>chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME</code>
 
 _Create tomcat init.d startup script_  
 
-<code>
-cd /etc/init.d  
+<code>cd /etc/init.d</code>  
 
-wget --no-check-certificate https://raw.github.com/discoverygarden/Fedora-Init-Script/master/tomcat  
+<code>wget --no-check-certificate https://raw.github.com/discoverygarden/Fedora-Init-Script/master/tomcat</code>  
 
-ln -s tomcat fedora  
+<code>ln -s tomcat fedora</code>  
 
-chmod a+x tomcat  
+<code>chmod a+x tomcat</code>  
 
-$SCHEDULE_TOMCAT_SERVICE_COMMAND  
+<code>$SCHEDULE_TOMCAT_SERVICE_COMMAND</code>  
 
-unzip -o $CATALINA_HOME/webapps/fedora.war -d $CATALINA_HOME/webapps/fedora  
-</code>
+<code>unzip -o $CATALINA_HOME/webapps/fedora.war -d $CATALINA_HOME/webapps/fedora</code>
 
 _Fix for fedora 3.7.1 -> note tagged file for 3.7.1 doesn’t seem to work_ 
  
-<code>
-mkdir -p $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources  
+<code>mkdir -p $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources</code>  
 
-cd $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources  
+<code>cd $CATALINA_HOME/webapps/fedora/WEB-INF/classes/org/fcrepo/server/storage/resources</code>   
 
-wget --no-check-certificate https://raw.githubusercontent.com/fcrepo3/fcrepo/6a4681c1229682d865f51ace194f20156ff48301/fcrepo-server/src/main/resources/dbspec/server/org/fcrepo/server/storage/resources/DefaultDOManager.dbspec  
+<code>wget --no-check-certificate https://raw.githubusercontent.com/fcrepo3/fcrepo/6a4681c1229682d865f51ace194f20156ff48301/fcrepo-server/src/main/resources/dbspec/server/org/fcrepo/server/storage/resources/DefaultDOManager.dbspec</code>   
 
-chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-</code>
+<code>chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME</code>
 
 _Start and stop tomcat so fedora creates some dirs_  
 
-<code>
-service tomcat deploy  
-</code>
+<code>service tomcat deploy</code>
 
 ### XACML Settings
 
 _Adjust xacml policies..._ 
  
-<code>
-rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-purge-*  
+<code>rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-purge-*</code>  
 
-rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-inactive-or-deleted-objects-or-datastreams-if-not-administrator.xml  
+<code>rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-inactive-or-deleted-objects-or-datastreams-if-not-administrator.xml</code>  
 
-rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-policy-management-if-not-administrator.xml  
-</code>
+<code>rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-policy-management-if-not-administrator.xml  </code>
 
 _Note this file should either be removed or tweaked if you wish to access fedoraAdmin. Keep in mind firewall rules would need to be updated as well._
 
-<code>
-rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-apim-if-not-localhost.xml  
+<code>rm -rf $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/default/deny-apim-if-not-localhost.xml</code>  
 
-cd ~  
+<code>cd ~</code>  
 
-git clone https://github.com/Islandora/islandora-xacml-policies && cd islandora-xacml-policies  
+<code>git clone https://github.com/Islandora/islandora-xacml-policies && cd islandora-xacml-policies</code>  
 
-mkdir $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && cp *.xml $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && rm -rf ~/islandora-xacml-policies  
-</code>
+<code>mkdir $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && cp *.xml $FEDORA_HOME/data/fedora-xacml-policies/repository-policies/islandora_policies && rm -rf ~/islandora-xacml-policies</code>
 
 ### GSearch and Solr
 
 _Grab fedoragsearch and solr - do basic config_  
 
-<code>
-cd ~  
+<code>cd ~</code>  
 
-wget $FEDORA_GSEARCH_URL  
+<code>wget $FEDORA_GSEARCH_URL</code>  
 
-unzip -o $FEDORA_GSEARCH_NAME.zip  
+<code>unzip -o $FEDORA_GSEARCH_NAME.zip</code>  
 
-cp $FEDORA_GSEARCH_NAME/fedoragsearch.war $CATALINA_HOME/webapps/ && unzip -o $FEDORA_GSEARCH_NAME/fedoragsearch.war -d $CATALINA_HOME/webapps/fedoragsearch && rm -rf $FEDORA_GSEARCH_NAME*  
+<code>cp $FEDORA_GSEARCH_NAME/fedoragsearch.war $CATALINA_HOME/webapps/ && unzip -o $FEDORA_GSEARCH_NAME/fedoragsearch.war -d $CATALINA_HOME/webapps/fedoragsearch && rm -rf $FEDORA_GSEARCH_NAME*</code>  
 
-wget $SOLR_URL  
+<code>wget $SOLR_URL</code>  
 
-tar -xf $SOLR_NAME.tgz  
+<code>tar -xf $SOLR_NAME.tgz</code>  
 
-cp -r $SOLR_NAME/example/solr $FEDORA_HOME/solr
+<code>cp -r $SOLR_NAME/example/solr $FEDORA_HOME/solr</code>
 
-cp $SOLR_NAME/example/webapps/solr.war $CATALINA_HOME/webapps/ && unzip -o $SOLR_NAME/example/webapps/solr.war -d $CATALINA_HOME/webapps/solr  
+<code>cp $SOLR_NAME/example/webapps/solr.war $CATALINA_HOME/webapps/ && unzip -o $SOLR_NAME/example/webapps/solr.war -d $CATALINA_HOME/webapps/solr</code>  
 
-mkdir $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/data  
+<code>mkdir $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/data</code>  
 
-chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
+<code>chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME</code>  
 
-cd $CATALINA_HOME/webapps/fedoragsearch/FgsConfig  
-</code>
+<code>cd $CATALINA_HOME/webapps/fedoragsearch/FgsConfig</code>
 
 _Ant generateIndexingXslt_  
 
 <code>ant -f fgsconfig-basic.xml -Dlocal.FEDORA_HOME=$FEDORA_HOME -DgsearchUser=$FEDORA_ADMIN_USER -DgsearchPass=$FEDORA_ADMIN_PASS -DfinalConfigPath=$CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes -DlogFilePath=$FEDORA_HOME/server/logs -DfedoraUser=$FEDORA_ADMIN_USER -DfedoraPass=$FEDORA_ADMIN_PASS -DobjectStoreBase=$FEDORA_HOME/data/objectStore -DindexDir=$FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/data/index -DindexingDocXslt=foxmlToSolr -propertyfile fgsconfig-basic-for-islandora.properties</code>
-<code>
-mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml.bak  
+<code>mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/schema.xml.bak</code>  
 
-mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml.bak  
+<code>mv $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf/solrconfig.xml.bak</code>  
 
-mv $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt.bak  
+<code>mv $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt.bak  
 </code>
 
 _Solr Configuration_ 
  
-<code>
-cd ~  
+<code>cd ~</code>  
 
-git clone git://github.com/discoverygarden/basic-solr-config.git  
+<code>git clone git://github.com/discoverygarden/basic-solr-config.git</code>  
 
-cd basic-solr-config  
+<code>cd basic-solr-config</code>  
 
-git checkout 4.x  
+<code>git checkout 4.x</code>  
 
-mv ~/basic-solr-config/conf/* $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf  
+<code>mv ~/basic-solr-config/conf/* $FEDORA_HOME/solr/$SOLR_DEFAULT_CORE_PATH/conf</code>  
 
-mv ~/basic-solr-config/islandora_transforms $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex  
+<code>mv ~/basic-solr-config/islandora_transforms $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex</code>  
 
-mv ~/basic-solr-config/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt  
+<code>mv ~/basic-solr-config/foxmlToSolr.xslt $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/foxmlToSolr.xslt</code>  
 
-cp ~/basic-solr-config/index.properties $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/index.properties  
+<code>cp ~/basic-solr-config/index.properties $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/index/FgsIndex/index.properties</code>  
 
-cd ~  
+<code>cd ~</code>  
 
-rm -rf ~/basic-solr-config  
+<code>rm -rf ~/basic-solr-config</code>  
 
-rm -rf ~/$SOLR_NAME*  
+<code>rm -rf ~/$SOLR_NAME*</code>  
 
-cd $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/lib  
+<code>cd $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/lib</code>  
 
-wget https://github.com/discoverygarden/dgi_gsearch_extensions/releases/download/v0.1.1/gsearch_extensions-0.1.1-jar-with-dependencies.jar -O gsearch_extensions-0.1.1-jar-with-dependencies.jar  
-</code>
+<code>wget https://github.com/discoverygarden/dgi_gsearch_extensions/releases/download/v0.1.1/gsearch_extensions-0.1.1-jar-with-dependencies.jar -O gsearch_extensions-0.1.1-jar-with-dependencies.jar </code>
 
 ### GSearch Multithreading
 
 _OPTIONAL: Only need to use if you want multithreading and you have multiple cores. This allows multithreaded gsearch updates for better performance. Recommend adding one Fgsupdater per core._
 
-<code>
-sed -i '0,/    <param name="type" value="topic">/s//    <param name="type" value="queue">/' $FEDORA_HOME/server/config/fedora.fcfg  
+<code>sed -i '0,/    <param name="type" value="topic">/s//    <param name="type" value="queue">/' $FEDORA_HOME/server/config/fedora.fcfg</code>  
 
-sed -i 's|topic.fedoraAPIM|queue.fedoraAPIM|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdaters/updater.properties  
+<code>sed -i 's|topic.fedoraAPIM|queue.fedoraAPIM|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdaters/updater.properties</code>  
 
-cp -r $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdaters $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdater1  
+<code>cp -r $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdaters $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdater1</code>  
 
-sed -i 's|fedoragsearch0|fedoragsearch1|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdater1/updater.properties  
+<code>sed -i 's|fedoragsearch0|fedoragsearch1|g' $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/updater/FgsUpdater1/updater.properties</code>  
 
-sed -i "s|FgsUpdaters|$GSEARCH_UPDATER_NAMES|g" $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/fedoragsearch.properties  
-</code>
+<code>sed -i "s|FgsUpdaters|$GSEARCH_UPDATER_NAMES|g" $CATALINA_HOME/webapps/fedoragsearch/WEB-INF/classes/fgsconfigFinal/fedoragsearch.properties</code>
 
 ### Adore-Djatoka
 
 <b>Install djatoka war</b>  
 
-<code>
-cp /opt/adore-djatoka/dist/adore-djatoka.war $CATALINA_HOME/webapps && unzip -o /opt/adore-djatoka/dist/adore-djatoka.war -d $CATALINA_HOME/webapps/adore-djatoka  
-</code>
+<code>cp /opt/adore-djatoka/dist/adore-djatoka.war $CATALINA_HOME/webapps && unzip -o /opt/adore-djatoka/dist/adore-djatoka.war -d $CATALINA_HOME/webapps/adore-djatoka  </code>
 
 <b>Setup Logging</b>
 _Please note logging still needs some TLC log4j and logrotate clash with some files_ 
  
-<code>
-cd ~  
+<code>cd ~</code>  
 
-git clone https://github.com/discoverygarden/islandora_log_config.git  
+<code>git clone https://github.com/discoverygarden/islandora_log_config.git</code>  
 
-cd islandora_log_config  
+<code>cd islandora_log_config</code>  
 
-cp islandora_logrotate /etc/logrotate.d/  
+<code>cp islandora_logrotate /etc/logrotate.d/</code>  
 
-cp log4j.xml /usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/log4j.xml  
+<code>cp log4j.xml /usr/local/fedora/tomcat/webapps/fedoragsearch/WEB-INF/classes/log4j.xml</code>  
 
-cp logging.properties /usr/local/fedora/tomcat/conf/logging.properties  
+<code>cp logging.properties /usr/local/fedora/tomcat/conf/logging.properties</code>  
 
-cp log4j.properties /usr/local/fedora/tomcat/webapps/adore-djatoka/WEB-INF/classes/log4j.properties  
+<code>cp log4j.properties /usr/local/fedora/tomcat/webapps/adore-djatoka/WEB-INF/classes/log4j.properties</code>  
 
-chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
-</code>
+<code>chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME</code>  
+
 
 ### Drupal Filter
 
 <b>Setup Drupal filter</b>  
 
-<code>
-cd $CATALINA_HOME/webapps/fedora/WEB-INF/lib  
+<code>cd $CATALINA_HOME/webapps/fedora/WEB-INF/lib</code>  
 
-wget --no-check-certificate $DRUPAL_FILTER_URL  
+<code>wget --no-check-certificate $DRUPAL_FILTER_URL  
 
-echo -e 'fedora-auth\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true; \n\tca.upei.roblib.fedora.servletfilter.DrupalAuthModule required\n\tdebug=true; \n};\n\nfedora-auth-xmlusersfile\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind"\n\tbind.filter="uid={0},ou=people,dc=muradora,dc=org"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-bind"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-compare\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-compare"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};' > $FEDORA_HOME/server/config/jaas.conf  
+<code>echo -e 'fedora-auth\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true; \n\tca.upei.roblib.fedora.servletfilter.DrupalAuthModule required\n\tdebug=true; \n};\n\nfedora-auth-xmlusersfile\n{\n\torg.fcrepo.server.security.jaas.auth.module.XmlUsersFileModule required\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind"\n\tbind.filter="uid={0},ou=people,dc=muradora,dc=org"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-bind\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-bind"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};\n\nfedora-auth-ldap-bind-search-compare\n{\n\torg.fcrepo.server.security.jaas.auth.module.LdapModule required\n\thost.url="ldap://dev01.muradora.org"\n\tauth.type="simple"\n\tbind.mode="bind-search-compare"\n\tbind.user="uid=binduser,ou=people,dc=muradora,dc=org"\n\tbind.pass="murabind"\n\tsearch.base="ou=people,dc=muradora,dc=org"\n\tsearch.filter="(uid={0})"\n\tattrs.fetch="cn,sn,mail,displayName,carLicense"\n\tdebug=true;\n};' > $FEDORA_HOME/server/config/jaas.conf </code> 
 
-cd $FEDORA_HOME/server/config  
+<code>cd $FEDORA_HOME/server/config</code>  
 
-wget https://raw.github.com/Islandora/islandora_drupal_filter/master/filter-drupal.xml  
+<code>wget https://raw.github.com/Islandora/islandora_drupal_filter/master/filter-drupal.xml</code>  
 
-sed -i "s|DB_SERVER|$DB_SERVER|g" $FEDORA_HOME/server/config/filter-drupal.xml  
+<code>sed -i "s|DB_SERVER|$DB_SERVER|g" $FEDORA_HOME/server/config/filter-drupal.xml</code>  
 
-sed -i "s|DRUPAL_DB_NAME|$DRUPAL_DB_NAME|g" $FEDORA_HOME/server/config/filter-drupal.xml  
+<code>sed -i "s|DRUPAL_DB_NAME|$DRUPAL_DB_NAME|g" $FEDORA_HOME/server/config/filter-drupal.xml</code>  
 
-sed -i "s|DRUPAL_DB_USER|$DRUPAL_DB_USER|g" $FEDORA_HOME/server/config/filter-drupal.xml  
+<code>sed -i "s|DRUPAL_DB_USER|$DRUPAL_DB_USER|g" $FEDORA_HOME/server/config/filter-drupal.xml</code>  
 
-sed -i "s|DRUPAL_DB_PASS|$DRUPAL_DB_PASS|g" $FEDORA_HOME/server/config/filter-drupal.xml  
-</code>
+<code>sed -i "s|DRUPAL_DB_PASS|$DRUPAL_DB_PASS|g" $FEDORA_HOME/server/config/filter-drupal.xml</code>
 
 <b>Start fedora fully configured</b>  
 
-<code>
-chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME  
+<code>chown -R $FEDORA_USER:$FEDORA_USER $FEDORA_HOME</code>  
 
-service tomcat start  
-</code>
+<code>service tomcat start  </code>
 
 ### Install Drupal  
 
@@ -768,24 +744,22 @@ service tomcat start
 
 _Please note some libraries, modules, contrib are optional but are included to support additional theming. e.g. features, strongarm, node_export_ 
  
-<code>
+<code>cd $OS_DEFAULT_DOCUMENTROOT </code> 
 
-cd $OS_DEFAULT_DOCUMENTROOT  
+<code>drush dl drupal</code>  
 
-drush dl drupal  
+<code>mv drupal-7* drupal7</code>  
 
-mv drupal-7* drupal7  
+<code>cd drupal7</code>  
 
-cd drupal7  
+<code>mkdir sites/default/files</code>  
 
-mkdir sites/default/files  
+<code>mkdir sites/all/{modules,themes,libraries}</code>  
 
-mkdir sites/all/{modules,themes,libraries}  
+<code>cp sites/default/default.settings.php sites/default/settings.php</code>
 
-cp sites/default/default.settings.php sites/default/settings.php
+<code>cd sites/all/modules</code>  
 
-cd sites/all/modules  
-</code>
 
 ### Islandora Modules  
 
@@ -794,7 +768,6 @@ _Git clone the following modules:_
 _modslist.sh helper script to handle the git repos to install modules_  
 
 <code>#!/bin/bash  
-
 cd /var/www/drupal7/sites/all/modules
 git clone https://github.com/Islandora/islandora.git  
 git clone https://github.com/Islandora/islandora_scholar.git  
@@ -844,131 +817,116 @@ git clone https://github.com/Islandora/islandora_bagit.git</code>
 
 _Dependency if bagit is to be used_ 
  
-<code>
-/usr/bin/pear install Archive_Tar  
-</code>
+<code>/usr/bin/pear install Archive_Tar  </code>
 
 ### Libraries 
  
-<code>
-cd /var/www/drupal7/sites/all/libraries/  
+<code>cd /var/www/drupal7/sites/all/libraries/</code>  
 
-git clone -b $TUQUE_BRANCH git://github.com/Islandora/tuque.git  
+<code>git clone -b $TUQUE_BRANCH git://github.com/Islandora/tuque.git </code> 
 
-git clone  https://github.com/Islandora/internet_archive_bookreader.git bookreader  
+<code>git clone  https://github.com/Islandora/internet_archive_bookreader.git bookreader</code>  
 
-wget https://github.com/openseadragon/openseadragon/releases/download/v1.1.1/openseadragon-bin-1.1.1.tar.gz -O openseadragon-bin-1.1.1.tar.gz && tar xf openseadragon-bin-1.1.1.tar.gz && rm -rf openseadragon-bin-1.1.1.tar.gz && mv openseadragon-bin-1.1.1 openseadragon  
-</code>
-<code>
-wget http://www.longtailvideo.com/download/jwplayer-3359.zip && unzip -o jwplayer-3359.zip && rm -rf jwplayer-3359.zip
-</code>
+<code>wget https://github.com/openseadragon/openseadragon/releases/download/v1.1.1/openseadragon-bin-1.1.1.tar.gz -O openseadragon-bin-1.1.1.tar.gz && tar xf openseadragon-bin-1.1.1.tar.gz && rm -rf openseadragon-bin-1.1.1.tar.gz && mv openseadragon-bin-1.1.1 openseadragon  </code>
+<code>wget http://www.longtailvideo.com/download/jwplayer-3359.zip && unzip -o jwplayer-3359.zip && rm -rf jwplayer-3359.zip</code>
 NOTE: link no longer available. You can sign up to obtain this but unsure of licensing requirements needs to be discussed
-<code>
-wget https://github.com/moxiecode/plupload/archive/v1.5.8.zip -O v1.5.8.zip && unzip -o v1.5.8.zip && rm -rf v1.5.8.zip && mv plupload-1.5.8 plupload  
+<code>wget https://github.com/moxiecode/plupload/archive/v1.5.8.zip -O v1.5.8.zip && unzip -o v1.5.8.zip && rm -rf v1.5.8.zip && mv plupload-1.5.8 plupload</code>  
 
-wget http://sourceforge.net/projects/jodconverter/files/JODConverter/2.2.2/jodconverter-2.2.2.zip/download -O jodconverter-2.2.2.zip && unzip -o jodconverter-2.2.2.zip && rm -rf jodconverter-2.2.2.zip  
+<code>wget http://sourceforge.net/projects/jodconverter/files/JODConverter/2.2.2/jodconverter-2.2.2.zip/download -O jodconverter-2.2.2.zip && unzip -o jodconverter-2.2.2.zip && rm -rf jodconverter-2.2.2.zip </code> 
 
-mkdir jquery.cycle && cd jquery.cycle && wget http://malsup.github.com/jquery.cycle.all.js  
+<code>mkdir jquery.cycle && cd jquery.cycle && wget http://malsup.github.com/jquery.cycle.all.js</code>  
 
-drush dl imagemagick libraries views ctools oauth chart google_analytics views_slideshow views_responsive_grid strongarm features designkit conditional_styles socialmedia widgets features_extra uuid node_export block_class ldap entity colorbox rules xmlsitemap css_injector
-</code>  
+<code>drush dl imagemagick libraries views ctools oauth chart google_analytics views_slideshow views_responsive_grid strongarm features designkit conditional_styles socialmedia widgets features_extra uuid node_export block_class ldap entity colorbox rules xmlsitemap css_injector</code>  
 
 ### Drupal site install
   
-<code>
-chown -R $APACHE_USER:$APACHE_USER /var/www/drupal7  
+<code>chown -R $APACHE_USER:$APACHE_USER /var/www/drupal7 </code> 
 
-drush -y site-install standard --account-name=$DRUPAL_ADMIN_USER --account-pass=$DRUPAL_ADMIN_PASS --db-url=mysql://$DRUPAL_DB_USER:$DRUPAL_DB_PASS@localhost/$DRUPAL_DB_NAME  
-</code>
+<code>drush -y site-install standard --account-name=$DRUPAL_ADMIN_USER --account-pass=$DRUPAL_ADMIN_PASS --db-url=mysql://$DRUPAL_DB_USER:$DRUPAL_DB_PASS@localhost/$DRUPAL_DB_NAME  </code>
 
 <b>Secure settings.php</b> 
  
-<code>
-chmod 444 /var/www/drupal7/sites/default/settings.php  
-</code>
+<code>chmod 444 /var/www/drupal7/sites/default/settings.php</code>
 
 ### Drush Enables and Configuration  
 
 <code>drush en block color comment contextual dashboard dblog field field_sql_storage field_ui file filter help image list menu node number options overlay path rdf shortcut system taxonomy text toolbar user bartik seven imagemagick libraries views update ctools oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics views_responsive_grid strongarm features designkit conditional_styles fe_block uuid node_export node_export_features widgets socialmedia block_class colorbox rules entity_token css_injector</code>
-<code>
-drush -y colorbox-plugin  
 
-drush -y dis overlay  
+<code>drush -y colorbox-plugin </code> 
 
-drush vset islandora_base_url "$ISLANDORA_BASE"  
+<code>drush -y dis overlay  </code>
 
-drush vset islandora_solr_url "$SOLR_BASE"  
+<code>drush vset islandora_base_url "$ISLANDORA_BASE" </code> 
 
-drush -y --user=1 en islandora islandora_audio islandora_basic_collection islandora_basic_image islandora_fits islandora_importer islandora_openseadragon islandora_simple_workflow islandora_video islandora_jwplayer islandora_pdf  islandora_paged_content islandora_ocr islandora_internet_archive_bookreader islandora_large_image islandora_book islandora_batch islandora_book_batch xml_form_api xml_form_elements xml_schema_api objective_forms php_lib islandora_solr islandora_solr_config islandora_solr_views islandora_ga_reports islandora_scholar islandora_oai google_analytics_reports islandora_importer xml_form_builder xml_forms islandora_bibliography islandora_scholar_embargo islandora_google_scholar islandora_marcxml islandora_xacml_editor islandora_xacml_api zip_importer pmid_importer ris_importer islandora_bookmark doi_importer endnotexml_importer citation_exporter bartik seven imagemagick libraries views views_ui ctools csl citeproc oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics islandora_compound_object islandora_ip_embargo islandora_newspaper views_slideshow views_slideshow_cycle islandora_featured_collection islandora_solr_metadata islandora_document islandora_jodconverter islandora_entities islandora_entities_csv_import islandora_binary_object
+<code>drush vset islandora_solr_url "$SOLR_BASE" </code> 
 
-drush php-eval "variable_set('islandora_large_image_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'),'default' => 'islandora_openseadragon'));"  
+<code>drush -y --user=1 en islandora islandora_audio islandora_basic_collection islandora_basic_image islandora_fits islandora_importer islandora_openseadragon islandora_simple_workflow islandora_video islandora_jwplayer islandora_pdf  islandora_paged_content islandora_ocr islandora_internet_archive_bookreader islandora_large_image islandora_book islandora_batch islandora_book_batch xml_form_api xml_form_elements xml_schema_api objective_forms php_lib islandora_solr islandora_solr_config islandora_solr_views islandora_ga_reports islandora_scholar islandora_oai google_analytics_reports islandora_importer xml_form_builder xml_forms islandora_bibliography islandora_scholar_embargo islandora_google_scholar islandora_marcxml islandora_xacml_editor islandora_xacml_api zip_importer pmid_importer ris_importer islandora_bookmark doi_importer endnotexml_importer citation_exporter bartik seven imagemagick libraries views views_ui ctools csl citeproc oauth_common oauth_common_providerui system_charts chart_views chart googleanalytics islandora_compound_object islandora_ip_embargo islandora_newspaper views_slideshow views_slideshow_cycle islandora_featured_collection islandora_solr_metadata islandora_document islandora_jodconverter islandora_entities islandora_entities_csv_import islandora_binary_object</code>
 
-drush php-eval "variable_set('islandora_video_viewers', array('name' => array('none' => 'none', 'islandora_jwplayer' => 'islandora_jwplayer'),'default' => 'islandora_jwplayer'));"  
+<code>drush php-eval "variable_set('islandora_large_image_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'),'default' => 'islandora_openseadragon'));" </code> 
 
-drush php-eval "variable_set('islandora_audio_viewers', array('name' => array('none' => 'none', 'islandora_jwplayer' => 'islandora_jwplayer'),'default' => 'islandora_jwplayer'));"  
+<code>drush php-eval "variable_set('islandora_video_viewers', array('name' => array('none' => 'none', 'islandora_jwplayer' => 'islandora_jwplayer'),'default' => 'islandora_jwplayer'));"</code>  
 
-drush php-eval "variable_set('islandora_book_viewers', array('name' => array('none' => 'none', 'islandora_internet_archive_bookreader' => 'islandora_internet_archive_bookreader'), 'default' => 'islandora_internet_archive_bookreader'));"  
+<code>drush php-eval "variable_set('islandora_audio_viewers', array('name' => array('none' => 'none', 'islandora_jwplayer' => 'islandora_jwplayer'),'default' => 'islandora_jwplayer'));"</code> 
 
-drush php-eval "variable_set('islandora_book_page_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'), 'default' => 'islandora_openseadragon'));"  
+<code>drush php-eval "variable_set('islandora_book_viewers', array('name' => array('none' => 'none', 'islandora_internet_archive_bookreader' => 'islandora_internet_archive_bookreader'), 'default' => 'islandora_internet_archive_bookreader'));"</code>  
 
-drush php-eval "variable_set('islandora_newspaper_page_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'),'default' => 'islandora_openseadragon'))"  
+<code>drush php-eval "variable_set('islandora_book_page_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'), 'default' => 'islandora_openseadragon'));" </code> 
 
-drush php-eval "variable_set('islandora_newspaper_issue_viewers', array('name' => array('none' => 'none', 'islandora_internet_archive_bookreader' => 'islandora_internet_archive_bookreader'),'default' => 'islandora_internet_archive_bookreader'))"  
+<code>drush php-eval "variable_set('islandora_newspaper_page_viewers', array('name' => array('none' => 'none', 'islandora_openseadragon' => 'islandora_openseadragon'),'default' => 'islandora_openseadragon'))"</code>  
 
-drush vset islandora_pdf_create_fulltext "1"  
+<code>drush php-eval "variable_set('islandora_newspaper_issue_viewers', array('name' => array('none' => 'none', 'islandora_internet_archive_bookreader' => 'islandora_internet_archive_bookreader'),'default' => 'islandora_internet_archive_bookreader'))"</code>  
 
-drush vset islandora_pdf_path_to_pdftotext `which pdftotext`  
+<code>drush vset islandora_pdf_create_fulltext "1"  </code>
 
-drush vset islandora_metadata_display "islandora_solr_metadata"  
+<code>drush vset islandora_pdf_path_to_pdftotext `which pdftotext`</code>  
 
-drush vset islandora_fits_executable_path "/opt/fits/fits.sh"  
+<code>drush vset islandora_metadata_display "islandora_solr_metadata"</code>  
 
-drush vset islandora_book_tesseract `which tesseract`  
+<code>drush vset islandora_fits_executable_path "/opt/fits/fits.sh" </code> 
 
-drush vset islandora_ocr_tesseract `which tesseract`  
+<code>drush vset islandora_book_tesseract `which tesseract`</code>  
 
-drush vset islandora_batch_java `which java`  
+<code>drush vset islandora_ocr_tesseract `which tesseract`</code>  
 
-drush php-eval "variable_set('islandora_ocr_tesseract_enabled_languages', array('deu-frak' => deu-frak, 'eng' => eng, 'fra' => fra, 'ita' => ita, 'jpn' => jpn, 'por' => por, 'spa' => spa, 'dan-frak' => 0, 'deu' => 0, 'hin' => 0, 'ita_old' => 0, 'rus' => 0, 'slk-frak' => 0, 'spa_old' => 0));"  
+<code>drush vset islandora_batch_java `which java`</code>  
 
-drush vset islandora_lame_url `which lame`  
+<code>drush php-eval "variable_set('islandora_ocr_tesseract_enabled_languages', array('deu-frak' => deu-frak, 'eng' => eng, 'fra' => fra, 'ita' => ita, 'jpn' => jpn, 'por' => por, 'spa' => spa, 'dan-frak' => 0, 'deu' => 0, 'hin' => 0, 'ita_old' => 0, 'rus' => 0, 'slk-frak' => 0, 'spa_old' => 0));" </code> 
 
-drush vset islandora_video_ffmpeg_path `which ffmpeg`  
+<code>drush vset islandora_lame_url `which lame` </code> 
 
-drush vset islandora_video_ffmpeg2theora_path `which ffmpeg2theora`  
+<code>drush vset islandora_video_ffmpeg_path `which ffmpeg`</code>  
 
-drush vset islandora_paged_content_gs `which gs`  
+<code>drush vset islandora_video_ffmpeg2theora_path `which ffmpeg2theora` </code> 
 
-drush vset imagemagick_convert `which convert`  
+<code>drush vset islandora_paged_content_gs `which gs`</code>  
 
-drush vset islandora_document_create_fulltext "1"  
+<code>drush vset imagemagick_convert `which convert`</code>  
 
-drush vset islandora_document_path_to_pdftotext `which pdftotext`  
+<code>drush vset islandora_document_create_fulltext "1"  </code>
 
-drush vset site_name "Stock Islandora and Fedora"  
+<code>drush vset islandora_document_path_to_pdftotext `which pdftotext` </code> 
 
-drush vset image_toolkit "imagemagick"  
+<code>drush vset site_name "Stock Islandora and Fedora"</code>  
 
-drush vset error_level $ERROR_LEVEL  
+<code>drush vset image_toolkit "imagemagick"</code>  
 
-drush php-eval "variable_set('oai2_date_field', 'fgs_lastModifiedDate_dt')"  
-</code>
+<code>drush vset error_level $ERROR_LEVEL</code>  
+
+<code>drush php-eval "variable_set('oai2_date_field', 'fgs_lastModifiedDate_dt')"</code>
 
 _<b>NOTE This should be a publicly resolvable URL or viewers will not work for people who cannot resolve the name. You also should ensure that the /etc/hosts file is pointing the name at localhost</b>_
   
-<code>
-drush vset islandora_paged_content_djatoka_url "http://hostname/adore-djatoka/"  
+<code>drush vset islandora_paged_content_djatoka_url "http://hostname/adore-djatoka/"</code>  
 
-drush vset user_register 0  
+<code>drush vset user_register 0 </code> 
 
-drush -y updb  
+<code>drush -y updb</code>  
 
-drush -y cc all  
+<code>drush -y cc all</code>  
 
-service $APACHE_SERVICE restart  
+<code>service $APACHE_SERVICE restart</code>  
 
-drush cc all  
-</code>
+<code>drush cc all</code>
 
 ### Follow-up Notes
 
