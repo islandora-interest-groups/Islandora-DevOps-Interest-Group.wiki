@@ -531,8 +531,7 @@ _Tweak some fedora settings_
 
 _Adds Fedora User and adds fedora environment variables to /etc/profile.d/fedora.sh_  
 
-<code> 
-FEDORA_USER_TEST=`getent passwd $FEDORA_USER`
+<code>FEDORA_USER_TEST=`getent passwd $FEDORA_USER`
 if [ "$FEDORA_USER_TEST" = "" ]; then  
   useradd -m -d $FEDORA_HOME -s /bin/false $FEDORA_USER  
   `# Make environment variables match with what we set above`  
@@ -544,8 +543,7 @@ if [ "$FEDORA_USER_TEST" = "" ]; then
   sed -i "s|JAVA_HOME=/usr/lib/jvm/java-7-oracle/jre|JAVA_HOME=$JAVA_HOME|g" /etc/profile.d/fedora.sh  
 else  
 echo -e "fedora user already exists\n"  
-fi
-</code>
+fi</code>
  
 _Note: make sure you check /etc/profile.d/fedora.sh to ensure everything has been generated properly. If it didn’t you may have closed your shell you may need to resource islandora-install.properties_  
 
