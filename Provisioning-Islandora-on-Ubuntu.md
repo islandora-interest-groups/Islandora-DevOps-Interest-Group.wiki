@@ -759,8 +759,7 @@ _Git clone the following modules:_
 
 _modslist.sh helper script to handle the git repos to install modules_  
 
-<code>
-#!/bin/bash
+<code>#!/bin/bash  
 
 cd /var/www/drupal7/sites/all/modules
 git clone https://github.com/Islandora/islandora.git  
